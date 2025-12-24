@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nessie02 | Художница</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <h1><span class="red-text">Nessie</span>02</h1>
+                <p class="tagline">Художница</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#about" class="nav-link">Обо мне</a></li>
+                    <li><a href="#gallery" class="nav-link">Галерея</a></li>
+                    <li><a href="#merch" class="nav-link">Мерч</a></li>
+                    <li><a href="#table" class="nav-link active">Каталог</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle" class="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="about-section" id="about">
+            <div class="about-content">
+                <div class="artist-info">
+                    <h2>Nessie02</h2>
+                    <p>Рисую иллюстрации по различным играм и сериалам. Создаю атмосферные и эмоциональные работы в цифровой графике.</p>
+                </div>
+                <div class="artist-image">
+                    <img src="assets/images/avatar.jpg" alt="Фотография художницы Nessie02" class="avatar">
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery-section" id="gallery">
+            <h2>Лучшие работы</h2>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assets/images/gallery/work1.jpg" alt="Работа по Taisho x Alice" class="artwork" title="Работа по Taisho x Alice - кликните для увеличения">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/gallery/work2.jpg" alt="Работа для Vtube-блогера" class="artwork" title="Работа для Vtube-блогера - кликните для увеличения">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/gallery/work3.jpg" alt="Работа по Date Everything" class="artwork" title="Работа по Date Everything - кликните для увеличения">
+                </div>
+            </div>
+        </section>
+
+        <section class="merch-section" id="merch">
+            <h2>Мерч на продажу</h2>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="category-filter">Категория:</label>
+                    <select id="category-filter">
+                        <option value="all">Все категории</option>
+                        <option value="keychain">Акриловые брелоки</option>
+                        <option value="ribbon">Ленты</option>
+                        <option value="omamori">Омамори</option>
+                        <option value="pin">Значки</option>
+                        <option value="stand">Стенды</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="fandom-filter">Фандом:</label>
+                    <select id="fandom-filter">
+                        <option value="all">Все фандомы</option>
+                        <option value="SF">Silent Hill F</option>
+                        <option value="14D">14 Days With You</option>
+                        <option value="BTD">BTD</option>
+                    </select>
+                </div>
+                
+                <button id="reset-filters" class="btn-secondary">
+                    <i class="fas fa-redo"></i> Сбросить
+                </button>
+            </div>
+            
+            <div class="merch-grid">
+                <!-- Мерч через JavaScript -->
+            </div>
+        </section>
+
+        <section class="table-section" id="table">
+            <h2>Полный каталог товаров</h2>
+            <p class="section-description">Таблица всех товаров с возможностью сортировки</p>
+            
+            <div class="table-controls">
+                <button id="sort-price" class="btn-secondary">
+                    <i class="fas fa-sort-amount-up"></i> Сортировать по цене
+                </button>
+                <button id="sort-name" class="btn-secondary">
+                    <i class="fas fa-sort-alpha-down"></i> Сортировать по названию
+                </button>
+                <button id="reset-table" class="btn-secondary">
+                    <i class="fas fa-redo"></i> Сбросить сортировку
+                </button>
+            </div>
+            
+            <div class="table-wrapper">
+                <div class="table-container">
+                    <table id="products-table">
+                        <thead>
+                            <tr>
+                                <th>№</th>
+                                <th>Название товара</th>
+                                <th>Категория</th>
+                                <th>Фандом</th>
+                                <th>Цена (руб.)</th>
+                                <th>Просмотр</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Данные таблицы через JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="table-info">
+                <p>Всего товаров: <span id="total-items">7</span></p>
+            </div>
+        </section>
+    </main>
+
+    <div id="image-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img id="modal-image" src="" alt="Увеличенное изображение">
+            <div class="modal-info">
+                <h3 id="modal-title"></h3>
+                <p id="modal-description"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-logo">
+                <h3><span class="red-text">Nessie</span>02</h3>
+                <p>Иллюстрации и мерч</p>
+            </div>
+            
+            <div class="footer-contact">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> xxkosmikxx@gmail.com</li>
+                    <li><i class="fab fa-telegram"></i> @la_seine_et_moi</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Nessie02</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
